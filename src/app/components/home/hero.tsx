@@ -65,7 +65,7 @@ export function Hero() {
         style={{ backgroundImage: PAPER_GRAIN_SVG }}
       />
 
-      {/* Off-center Christmas line-art accents in the open parchment space */}
+      {/* Off center Christmas line-art accents in the open parchment space */}
       <svg
         aria-hidden="true"
         className="pointer-events-none hidden lg:block absolute top-28 left-[52%] -translate-x-1/2 w-32 h-32 text-[#b89246]/30"
