@@ -1,57 +1,94 @@
-import { Facebook, Instagram, MapPin, Phone, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "react-router";
+
+const PAPER_GRAIN_SVG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")`;
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Brand */}
-          <div className="col-span-1 md:col-span-2">
-            <h3 className="text-3xl font-serif mb-2">MARDÓ</h3>
-            <p className="text-primary-foreground/60 italic mb-4">
-              Repostería con acento
+    <footer className="relative bg-primary text-primary-foreground border-t-2 border-[#b89246]/55">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ backgroundImage: PAPER_GRAIN_SVG }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-16 pb-10">
+        {/* Top Editorial Row */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-primary-foreground/15">
+          <div>
+            <h2 className="text-4xl sm:text-5xl font-serif tracking-wide text-primary-foreground">
+              MARDÓ
+            </h2>
+            <p className="mt-2 text-xs uppercase tracking-[0.24em] text-[#e2c68b]">
+              Repostería con acento · Villahermosa
             </p>
-            <p className="text-primary-foreground/80 mb-4 max-w-md">
-              Pasteles, postres y bocadillos artesanales para tus momentos más
-              dulces. Haz tu pedido por WhatsApp.
+          </div>
+
+          <a
+            href="https://wa.me/message/T6HH3Y6V4TSUA1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-3 self-start md:self-auto border border-[#e2c68b]/50 px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground hover:bg-[#e2c68b] hover:text-[#2c2420] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e2c68b] transition-colors duration-300"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <span>Haz tu pedido por WhatsApp</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        {/* Main 4-Column Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 py-12 border-b border-primary-foreground/15">
+          {/* Story & Socials */}
+          <div className="lg:col-span-4">
+            <h3 className="text-xs uppercase tracking-[0.2em] text-[#e2c68b] font-medium mb-4">
+              Nuestra Casa
+            </h3>
+            <p className="text-sm text-primary-foreground/80 leading-relaxed max-w-sm mb-6">
+              Pasteles, postres y bocadillos artesanales elaborados cada día con
+              técnica francesa e ingredientes seleccionados para tus momentos más
+              dulces.
             </p>
-            <div className="flex gap-4">
+            <div className="flex items-center gap-3">
               <a
                 href="https://www.instagram.com/mardo_reposteria/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent transition-colors"
+                aria-label="Instagram de MARDÓ"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center border border-primary-foreground/20 text-primary-foreground/85 hover:border-[#e2c68b] hover:text-[#e2c68b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2c68b] transition-colors"
               >
-                <Instagram size={20} />
+                <Instagram className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href="https://www.facebook.com/casasucrereposteria"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent transition-colors"
+                aria-label="Facebook de MARDÓ"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center border border-primary-foreground/20 text-primary-foreground/85 hover:border-[#e2c68b] hover:text-[#e2c68b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2c68b] transition-colors"
               >
-                <Facebook size={20} />
+                <Facebook className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href="https://wa.me/message/T6HH3Y6V4TSUA1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent transition-colors"
+                aria-label="WhatsApp de MARDÓ"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center border border-primary-foreground/20 text-primary-foreground/85 hover:border-[#e2c68b] hover:text-[#e2c68b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2c68b] transition-colors"
               >
-                <MessageCircle size={20} />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-serif text-xl mb-4">Navegación</h4>
-            <ul className="space-y-2">
+          {/* Navigation */}
+          <nav aria-label="Navegación del pie de página" className="lg:col-span-2">
+            <h3 className="text-xs uppercase tracking-[0.2em] text-[#e2c68b] font-medium mb-4">
+              Navegación
+            </h3>
+            <ul className="space-y-3 text-sm">
               <li>
                 <Link
                   to="/"
-                  className="text-primary-foreground/80 hover:text-accent transition-colors"
+                  className="text-primary-foreground/85 hover:text-[#e2c68b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2c68b] transition-colors"
                 >
                   Inicio
                 </Link>
@@ -59,7 +96,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/menu"
-                  className="text-primary-foreground/80 hover:text-accent transition-colors"
+                  className="text-primary-foreground/85 hover:text-[#e2c68b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2c68b] transition-colors"
                 >
                   Menú
                 </Link>
@@ -67,53 +104,63 @@ export function Footer() {
               <li>
                 <Link
                   to="/location"
-                  className="text-primary-foreground/80 hover:text-accent transition-colors"
+                  className="text-primary-foreground/85 hover:text-[#e2c68b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2c68b] transition-colors"
                 >
                   Ubicaciones
                 </Link>
               </li>
-              <li>
-                <a
-                  href="https://wa.me/message/T6HH3Y6V4TSUA1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary-foreground/80 hover:text-accent transition-colors"
-                >
-                  Pedir por WhatsApp
-                </a>
+            </ul>
+          </nav>
+
+          {/* Locations */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs uppercase tracking-[0.2em] text-[#e2c68b] font-medium mb-4">
+              Sucursales
+            </h3>
+            <ul className="space-y-4 text-sm text-primary-foreground/85">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0 text-[#e2c68b]" aria-hidden="true" />
+                <div>
+                  <span className="block font-medium text-primary-foreground">Plaza Vía 2</span>
+                  <span className="text-primary-foreground/75">
+                    Av. Vía 2 114-2, local #4, Villahermosa, Tab.
+                  </span>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0 text-[#e2c68b]" aria-hidden="true" />
+                <div>
+                  <span className="block font-medium text-primary-foreground">Plaza Montecarlo</span>
+                  <span className="text-primary-foreground/75">
+                    C. Ceiba local 7B, Villahermosa, Tab.
+                  </span>
+                </div>
               </li>
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h4 className="font-serif text-xl mb-4">Contacto</h4>
-            <ul className="space-y-3 text-primary-foreground/80">
-              <li className="flex items-start gap-2">
-                <MapPin size={18} className="mt-1 flex-shrink-0" />
-                <span>
-                  Plaza Vía 2, Av. Vía 2 114-2, local #4, Villahermosa, Tab.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <MapPin size={18} className="mt-1 flex-shrink-0" />
-                <span>
-                  Plaza Montecarlo, C. Ceiba local 7B, Villahermosa, Tab.
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone size={18} className="flex-shrink-0" />
-                <span>993 278 6227 / 993 669 3508</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <MessageCircle size={18} className="flex-shrink-0" />
+          {/* Contact */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs uppercase tracking-[0.2em] text-[#e2c68b] font-medium mb-4">
+              Contacto
+            </h3>
+            <ul className="space-y-3 text-sm text-primary-foreground/85">
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 flex-shrink-0 text-[#e2c68b]" aria-hidden="true" />
                 <a
-                  href="https://wa.me/message/T6HH3Y6V4TSUA1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-accent transition-colors"
+                  href="tel:+529932786227"
+                  className="hover:text-[#e2c68b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2c68b] transition-colors"
                 >
-                  WhatsApp – Haz tu pedido
+                  993 278 6227
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 flex-shrink-0 text-[#e2c68b]" aria-hidden="true" />
+                <a
+                  href="tel:+529936693508"
+                  className="hover:text-[#e2c68b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2c68b] transition-colors"
+                >
+                  993 669 3508
                 </a>
               </li>
             </ul>
@@ -121,11 +168,12 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-primary-foreground/20 text-center text-primary-foreground/60">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-primary-foreground/65">
           <p>
-            &copy; {new Date().getFullYear()} MARDÓ — Repostería con acento.
-            Todos los derechos reservados.
+            &copy; {new Date().getFullYear()} MARDÓ — Repostería con acento. Todos
+            los derechos reservados.
           </p>
+          <p>Villahermosa, Tabasco</p>
         </div>
       </div>
     </footer>

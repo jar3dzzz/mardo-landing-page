@@ -312,22 +312,31 @@ export function Menu() {
         "/menu/menu-12.jpeg",
         "/menu/menu-13.jpeg",
         "/menu/menu-14.jpeg",
+        "/menu/menu-15.jpeg",
       ],
       items: [
         {
+          name: "Flan napolitano Mardó",
+          price: "$470",
+          subDescription: "8-10 personas (1.3Kg aprox) disponible diario en tiendas entero",
+          description: "El compañero de todas las mesas mexicanas por años, nada presuntuoso ni tan pomposo, solo sabor y tradición, con nuestro toque y una vainilla de Papantla excepcional",
+        },
+        {
+          name: "Coctel de frutas navideño",
+          price: "$130",
+          subDescription: "2 personas 350g disponile diario",
+          description: "Coctel de manzana, pera, cereza, durazno y uva con nuez y especias listo para llevar",
+        },
+        {
+          name: "Rosca de roles",
+          price: "$445",
+          subDescription: "5-8 personas . Sobre pedido anticipado de 48 hrs y sobre disponibilidad de agenda.",
+          description: "Roles rellenos de canela con glaseado de queso crema y nuez caramelizada.",
+        },
+        {
           name: "Pastel de tiramisú",
           price: "$690",
-          description: "-Tiramisú Cake - húmedo en espresso, licor y crema ligera de vainilla.",
-        },
-        {
-          name: "Pastel Framboisier",
-          price: "$560",
-          description: "Pastel de frambuesa - Humedo, cremoso y lleno de frambuesas naturales",
-        },
-        {
-          name: "Tarta vasca de cremee brûlée",
-          price: "$650",
-          description: "Cremosa tarta vasca de Queso, cubierta de crema de vainilla y azúcar Bruleada",
+          description: "Tiramisú Cake - húmedo en espresso, licor y crema ligera de vainilla.",
         },
       ],
     }
